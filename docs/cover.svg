@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="390" viewBox="0 0 1200 390">
+<defs>
+<linearGradient id="bg" x2="1" y2=".4"><stop stop-color="#081527"/><stop offset="1" stop-color="#11374a"/></linearGradient>
+<pattern id="g" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#9aeaff" opacity=".07"/></pattern>
+</defs>
+<rect width="1200" height="390" rx="24" fill="url(#bg)"/><rect width="1200" height="390" fill="url(#g)"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="white">
+<text x="66" y="77" fill="#63f3ce" font-size="18" letter-spacing="5">JIFVEL   /   WINDOWS   +   WEB</text>
+<text x="60" y="192" font-size="110" font-weight="bold" letter-spacing="-5">LAN Drop</text>
+<text x="68" y="258" font-size="32" font-family="Microsoft YaHei,sans-serif">局域网闪传 · 浏览器直接接收</text>
+<text x="68" y="332" fill="#9dbbcd" font-size="20" letter-spacing="2">PYTHON     /     HTTP RANGE     /     v1.2.2</text>
+<g fill="none" stroke="#6feccc"><circle cx="890" cy="192" r="164" opacity=".18"/><circle cx="890" cy="192" r="128" opacity=".32"/>
+<path d="M708 182H876Q905 182 905 150V110H987M708 206H876Q905 206 905 238V278H987" stroke-width="4" stroke-dasharray="9 7"/>
+<path d="M626 151H682L697 168H765V245H626Z" fill="#13475b" stroke-width="4"/></g>
+<g fill="#63f3ce"><rect x="950" y="73" width="170" height="74" rx="14"/><rect x="950" y="241" width="170" height="74" rx="14"/></g>
+<g fill="#092339" font-size="22" font-weight="bold"><text x="972" y="118">A-01.dwg</text><text x="972" y="286">Model.ifc</text></g></g></svg>

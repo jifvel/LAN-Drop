@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="LAN-Drop" Language="2052" Codepage="936" Version="1.2.2" Manufacturer="Jifvel" UpgradeCode="27D09FD8-7EA2-42DB-AAB2-54FCDF933E0C">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" InstallPrivileges="limited" SummaryCodepage="936" Description="LAN-Drop 局域网闪传" />
+    <MajorUpgrade DowngradeErrorMessage="已安装更新版本的 LAN-Drop。" />
+    <MediaTemplate EmbedCab="yes"/>
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/jifvel/LAN-Drop"/>
+    <Property Id="WINBUILD"><RegistrySearch Id="BuildNumber" Root="HKLM" Key="SOFTWARE\Microsoft\Windows NT\CurrentVersion" Name="CurrentBuildNumber" Type="raw" Win64="yes"/></Property>
+    
+    <Condition Message="需要 Windows 10 或更高版本的 x64 Windows。">Installed OR (VersionNT64 AND 10240 &lt;= WINBUILD)</Condition>
+    
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="LocalAppDataFolder">
+        <Directory Id="Programs" Name="Programs">
+          <Directory Id="INSTALLFOLDER" Name="LAN-Drop">
+            <Component Id="Application" Guid="152DE16E-CB86-4B44-A24F-B97100674253" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\Jifvel\LAN-Drop" Name="Version" Value="[ProductVersion]" Type="string" KeyPath="yes"/>
+              <File Id="Gui" Source="dist\LAN-Drop.exe"/>
+              
+              <File Id="License" Source="LICENSE" Name="LICENSE.txt"/>
+              <File Id="Help" Source="README.md" Name="README.md"/>
+              <Shortcut Id="StartMenuLink" Directory="ProgramMenuFolder" Name="LAN-Drop" Description="局域网文件分享" Target="[#Gui]" WorkingDirectory="INSTALLFOLDER"/>
+              <RemoveFolder Id="CleanEmptyPrograms" Directory="Programs" On="uninstall"/><RemoveFolder Id="CleanAppDir" On="uninstall"/>
+            </Component>
+          </Directory>
+        </Directory>
+      </Directory>
+      <Directory Id="ProgramMenuFolder"/>
+    </Directory>
+    <Feature Id="Complete" Title="LAN-Drop" Level="1"><ComponentRef Id="Application"/></Feature>
+    <UIRef Id="WixUI_Minimal"/>
+    <WixVariable Id="WixUILicenseRtf" Value="installer\License.rtf"/>
+  </Product>
+</Wix>
+
+

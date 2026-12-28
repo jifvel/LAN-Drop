@@ -1,0 +1,3 @@
+# 仅源码运行时需要；dist/LAN-Drop.exe 已内置，无需安装。
+tkinterdnd2==0.7.0
+cryptography==50.0.2
